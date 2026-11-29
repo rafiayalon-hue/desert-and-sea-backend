@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useBooking } from "../hooks/useBookings";
 import { WHATSAPP_MESSAGES } from "../data/whatsappMessages";
+import BillingCalculator from "../components/BillingCalculator"; // NEW (29.11.26)
 
 const API_BASE = import.meta.env.VITE_API_URL
   ? `${import.meta.env.VITE_API_URL}/api`
@@ -663,6 +664,13 @@ export default function BookingDetail({ bookingId, navigate }) {
 
           {!isAirbnb && !isCancelled && (
             <Section title="תשלום">
+              <BillingCalculator
+                booking={booking}
+                paymentLink={curPayLink}
+                phone={phone}
+                guestName={displayName}
+                waNumber={waNumber}
+              />
               <div style={{ display: "flex", gap: 8, marginBottom: 10 }}>
                 {["credit_link", "cash", "bank"].map(pm => (
                   <button key={pm} className={`filter-btn ${curPayMethod === pm ? "active" : ""}`}
